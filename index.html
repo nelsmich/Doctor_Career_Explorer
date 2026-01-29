@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>So, You Want to Be a Doctor? | Cleveland Clinic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=News+Cycle:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Cleveland Clinic Primary Colors */
+            --cc-white: #ffffff;
+            --cc-blue: #0078bf;
+            --cc-green: #00843d;
+            --cc-black: #4b4b45;
+            /* Cleveland Clinic Secondary Colors */
+            --cc-orange: #f08122;
+            --cc-purple: #5c2161;
+            --cc-pink: #a61f56;
+            --cc-yellow: #f7c612;
+            /* Cleveland Clinic Brights */
+            --cc-bright-blue: #79d0e6;
+            --cc-bright-green: #d5e048;
+            --cc-bright-yellow: #fdf061;
+            --cc-bright-pink: #ee93ae;
+            --cc-bright-red: #ef413d;
+            /* Cleveland Clinic Neutrals */
+            --cc-neutral-warm: #dedab7;
+            --cc-neutral-cream: #fcdcda;
+            --cc-neutral-sage: #cce4cb;
+            --cc-neutral-mint: #c6c8c8;
+            --cc-neutral-tan: #d3dee8;
+            /* Functional */
+            --text-dark: #333333;
+            --text-medium: #5a5a5a;
+            --text-light: #717171;
+            --border-light: #e0e0e0;
+            --bg-light: #f8f9fa;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background: var(--cc-white);
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--cc-blue) 0%, #005a8c 100%);
+            padding: 50px 20px 40px;
+            text-align: center;
+            position: relative;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--cc-green);
+        }
+        .header h1 {
+            font-family: 'Roboto', Arial, sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            color: var(--cc-white);
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+        .header p {
+            font-family: 'Roboto', Arial, sans-serif;
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        /* Pathway Section */
+        .pathway-section {
+            background: var(--bg-light);
+            padding: 40px 20px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .pathway-title {
+            text-align: center;
+            font-family: 'News Cycle', Arial, sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--cc-black);
+        }
+        .pathway-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .pathway {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .pathway-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 15px 12px;
+            min-width: 100px;
+        }
+        .step-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+            color: white;
+            font-weight: 700;
+        }
+        .step-icon.required { background: var(--cc-blue); }
+        .step-icon.optional { background: var(--cc-green); }
+        .step-label {
+            font-family: 'Roboto', Arial, sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+            color: var(--cc-black);
+        }
+        .step-years {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+        .step-badge {
+            font-size: 0.6rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+            margin-top: 6px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .badge-required { background: rgba(0, 120, 191, 0.15); color: var(--cc-blue); }
+        .badge-optional { background: rgba(0, 132, 61, 0.15); color: var(--cc-green); }
+        .pathway-arrow {
+            font-size: 1.2rem;
+            color: var(--cc-blue);
+            opacity: 0.5;
+        }
+        .pathway-note {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        .pathway-note span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 15px;
+        }
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .legend-dot.required { background: var(--cc-blue); }
+        .legend-dot.optional { background: var(--cc-green); }
+        /* Search and Categories */
+        .filter-section {
+            background: var(--cc-white);
+            padding: 30px 20px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .filter-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .search-container {
+            max-width: 450px;
+            margin: 0 auto 25px;
+            position: relative;
+        }
+        .search-input {
+            width: 100%;
+            padding: 14px 20px 14px 48px;
+            border-radius: 8px;
+            border: 2px solid var(--border-light);
+            background: var(--cc-white);
+            color: var(--text-dark);
+            font-size: 1rem;
+            font-family: 'Roboto', Arial, sans-serif;
+            transition: border-color 0.2s ease;
+        }
+        .search-input::placeholder { color: var(--text-light); }
+        .search-input:focus {
+            outline: none;
+            border-color: var(--cc-blue);
+        }
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        .category-pill {
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 2px solid var(--border-light);
+            background: var(--cc-white);
+            color: var(--text-medium);
+            font-family: 'Roboto', Arial, sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .category-pill:hover {
+            border-color: var(--cc-blue);
+            color: var(--cc-blue);
+        }
+        .category-pill.active {
+            background: var(--cc-blue);
+            border-color: var(--cc-blue);
+            color: var(--cc-white);
+        }
+        /* Main Content */
+        .main-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+        }
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+        .doctor-card {
+            background: var(--cc-white);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        .doctor-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            border-color: var(--cc-blue);
+        }
+        .card-header {
+            height: 140px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            background: var(--cc-white);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 2;
+        }
+        .card-body { padding: 24px; }
+        .card-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .card-category {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .card-title {
+            font-family: 'News Cycle', Arial, sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--cc-black);
+        }
+        .card-description {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .card-stats {
+            display: flex;
+            gap: 24px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-light);
+        }
+        .stat { text-align: center; }
+        .stat-value {
+            font-weight: 700;
+            font-size: 1rem;
+            display: block;
+            color: var(--cc-blue);
+        }
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .card-footer {
+            padding: 14px 24px;
+            background: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+        .learn-more {
+            font-weight: 600;
+            color: var(--cc-blue);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+        .learn-more svg { transition: transform 0.2s ease; }
+        .doctor-card:hover .learn-more svg { transform: translateX(4px); }
+        /* Card header themes using CC colors */
+        .card-header.theme-heart { background: linear-gradient(135deg, #ffebeb 0%, #ffd6d6 100%); }
+        .card-header.theme-surgical { background: linear-gradient(135deg, #e6f4ff 0%, #cce9ff 100%); }
+        .card-header.theme-children { background: linear-gradient(135deg, #fff0f5 0%, #ffe0eb 100%); }
+        .card-header.theme-diagnostic { background: linear-gradient(135deg, #e6fff0 0%, #ccffe0 100%); }
+        .card-header.theme-specialized { background: linear-gradient(135deg, #fff5e6 0%, #ffebcc 100%); }
+        .card-header.theme-women { background: linear-gradient(135deg, #f5e6ff 0%, #ebccff 100%); }
+        .card-header.theme-emergency { background: linear-gradient(135deg, #ffe6e6 0%, #ffcccc 100%); }
+        /* Category tags using CC palette */
+        .cat-tag-heart { background: rgba(166, 31, 86, 0.12); color: var(--cc-pink); }
+        .cat-tag-surgical { background: rgba(0, 120, 191, 0.12); color: var(--cc-blue); }
+        .cat-tag-children { background: rgba(240, 129, 34, 0.12); color: var(--cc-orange); }
+        .cat-tag-diagnostic { background: rgba(0, 132, 61, 0.12); color: var(--cc-green); }
+        .cat-tag-specialized { background: rgba(92, 33, 97, 0.12); color: var(--cc-purple); }
+        .cat-tag-women { background: rgba(166, 31, 86, 0.12); color: var(--cc-pink); }
+        .cat-tag-emergency { background: rgba(239, 65, 61, 0.12); color: var(--cc-bright-red); }
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal {
+            background: var(--cc-white);
+            border-radius: 16px;
+            max-width: 750px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .modal { transform: scale(1); }
+        .modal-header {
+            padding: 32px 32px 24px;
+            position: relative;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .modal-icon {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 16px;
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: var(--bg-light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .modal-close:hover { background: var(--border-light); }
+        .modal-title {
+            font-family: 'News Cycle', Arial, sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--cc-black);
+        }
+        .modal-subtitle {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+        .modal-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+        .modal-category-tag {
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(0, 120, 191, 0.1);
+            color: var(--cc-blue);
+        }
+        .modal-body { padding: 32px; }
+        .info-section { margin-bottom: 28px; }
+        .info-section h3 {
+            font-family: 'News Cycle', Arial, sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--cc-black);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .info-section p {
+            line-height: 1.7;
+            color: var(--text-medium);
+        }
+        .info-section ul { list-style: none; padding: 0; }
+        .info-section li {
+            padding: 10px 0;
+            padding-left: 24px;
+            position: relative;
+            color: var(--text-medium);
+            border-bottom: 1px solid var(--border-light);
+        }
+        .info-section li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--cc-green);
+            font-weight: 700;
+        }
+        .training-timeline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .timeline-item {
+            background: var(--bg-light);
+            padding: 14px 18px;
+            border-radius: 8px;
+            text-align: center;
+            flex: 1;
+            min-width: 100px;
+            border: 1px solid var(--border-light);
+        }
+        .timeline-years {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--cc-blue);
+        }
+        .timeline-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        .fun-fact {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3cc 100%);
+            border: 1px solid var(--cc-yellow);
+            padding: 18px;
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .fun-fact-icon { font-size: 1.5rem; }
+        .fun-fact-text {
+            color: #7a6000;
+            font-weight: 500;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+        .no-results-icon { font-size: 3rem; margin-bottom: 16px; }
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            background: var(--cc-black);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85rem;
+        }
+        .footer a { color: var(--cc-white); text-decoration: none; }
+        @media (max-width: 900px) {
+            .pathway { flex-direction: column; gap: 5px; }
+            .pathway-arrow { transform: rotate(90deg); }
+            .pathway-step {
+                flex-direction: row;
+                width: 100%;
+                max-width: 280px;
+                gap: 12px;
+                padding: 10px 15px;
+                background: var(--cc-white);
+                border-radius: 8px;
+                border: 1px solid var(--border-light);
+            }
+            .step-icon { width: 45px; height: 45px; font-size: 1.2rem; margin-bottom: 0; flex-shrink: 0; }
+            .step-info { text-align: left; }
+        }
+        @media (max-width: 768px) {
+            .doctors-grid { grid-template-columns: 1fr; }
+            .modal-header, .modal-body { padding: 24px; }
+            .training-timeline { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>So, You Want to Be a Doctor?</h1>
+        <p>Explore medical specialties to find a career path that's right for you.</p>
+    </header>
+    <section class="pathway-section">
+        <h2 class="pathway-title">The Path to Becoming a Physician</h2>
+        <div class="pathway-container">
+            <div class="pathway">
+                <div class="pathway-step">
+                    <div class="step-icon required">1</div>
+                    <div class="step-info">
+                        <div class="step-label">High School</div>
+                        <div class="step-years">4 years</div>
+                        <div class="step-badge badge-required">Required</div>
+                    </div>
+                </div>
+                <span class="pathway-arrow">→</span>
+                <div class="pathway-step">
+                    <div class="step-icon required">2</div>
+                    <div class="step-info">
+                        <div class="step-label">College</div>
+                        <div class="step-years">4 years</div>
+                        <div class="step-badge badge-required">Required</div>
+                    </div>
+                </div>
+                <span class="pathway-arrow">→</span>
+                <div class="pathway-step">
+                    <div class="step-icon required">3</div>
+                    <div class="step-info">
+                        <div class="step-label">MCAT</div>
+                        <div class="step-years">Entrance Exam</div>
+                        <div class="step-badge badge-required">Required</div>
+                    </div>
+                </div>
+                <span class="pathway-arrow">→</span>
+                <div class="pathway-step">
+                    <div class="step-icon required">4</div>
+                    <div class="step-info">
+                        <div class="step-label">Medical School</div>
+                        <div class="step-years">4 years</div>
+                        <div class="step-badge badge-required">Required</div>
+                    </div>
+                </div>
+                <span class="pathway-arrow">→</span>
+                <div class="pathway-step">
+                    <div class="step-icon required">5</div>
+                    <div class="step-info">
+                        <div class="step-label">Residency</div>
+                        <div class="step-years">3-7 years</div>
+                        <div class="step-badge badge-required">Required</div>
+                    </div>
+                </div>
+                <span class="pathway-arrow">→</span>
+                <div class="pathway-step">
+                    <div class="step-icon optional">6</div>
+                    <div class="step-info">
+                        <div class="step-label">Fellowship</div>
+                        <div class="step-years">1-3 years</div>
+                        <div class="step-badge badge-optional">Optional</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pathway-note">
+                <span><span class="legend-dot required"></span> Required for all physicians</span>
+                <span><span class="legend-dot optional"></span> Optional subspecialty training</span>
+            </div>
+        </div>
+    </section>
+    <section class="filter-section">
+        <div class="filter-container">
+            <div class="search-container">
+                <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" class="search-input" placeholder="Search for a specialty..." id="searchInput">
+            </div>
+            <div class="categories">
+                <button class="category-pill active" data-category="all">All Specialties</button>
+                <button class="category-pill" data-category="heart">Heart & Blood</button>
+                <button class="category-pill" data-category="surgical">Surgical</button>
+                <button class="category-pill" data-category="children">Pediatric</button>
+                <button class="category-pill" data-category="diagnostic">Diagnostic</button>
+                <button class="category-pill" data-category="specialized">Specialized</button>
+                <button class="category-pill" data-category="women">Women's Health</button>
+                <button class="category-pill" data-category="emergency">Emergency</button>
+            </div>
+        </div>
+    </section>
+    <main class="main-content">
+        <div class="doctors-grid" id="doctorsGrid"></div>
+        <div class="no-results" id="noResults" style="display: none;">
+            <div class="no-results-icon">🔍</div>
+            <h3>No specialties found</h3>
+            <p>Try a different search term or category</p>
+        </div>
+    </main>
+    <footer class="footer">
+        <p>Medical Careers Explorer • Educational Resource for Students • <a href="https://my.clevelandclinic.org">Cleveland Clinic</a></p>
+    </footer>
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <button class="modal-close" id="modalClose">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"></path>
+                    </svg>
+                </button>
+                <span class="modal-icon" id="modalIcon"></span>
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <p class="modal-subtitle" id="modalSubtitle"></p>
+                <div class="modal-categories" id="modalCategories"></div>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+    <script>
+        const categoryNames = {
+            heart: "Heart & Blood",
+            surgical: "Surgical",
+            children: "Pediatric",
+            diagnostic: "Diagnostic",
+            specialized: "Specialized",
+            women: "Women's Health",
+            emergency: "Emergency"
+        };
+        const doctors = [
+            { id: 1, name: "Cardiologist", icon: "❤️", categories: ["heart", "specialized"], theme: "theme-heart", tagline: "Heart Heroes", description: "Experts in the heart and blood vessels who help keep your cardiovascular system healthy.", yearsTraining: "13+", worksWith: "All Ages", fullDescription: "A cardiologist is a doctor who's an expert in heart and blood vessel diseases. They can treat heart diseases and help prevent them. After completing four years of medical school, cardiologists spend three years learning general internal medicine, then at least three more years of cardiology training.", whatTheyDo: ["Treat chest pain and heart failure", "Order tests like EKGs and echocardiograms", "Help with high blood pressure", "Prescribe heart medications", "Guide healthy heart habits"], funFact: "Your heart beats about 100,000 times every day! Cardiologists help make sure every beat counts.", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 3, label: "Internal Medicine" }, { years: 3, label: "Cardiology Fellowship" }] },
+            { id: 2, name: "Cardiothoracic Surgeon", icon: "🫁", categories: ["surgical", "heart"], theme: "theme-surgical", tagline: "Chest Experts", description: "Surgeons who operate on the heart, lungs, and esophagus to fix life-threatening conditions.", yearsTraining: "14-16", worksWith: "All Ages", fullDescription: "A cardiothoracic surgeon performs surgery on organs in your chest, including your heart, lungs, and esophagus. These are some of your body's most vital organs, providing blood and oxygen to your whole body.", whatTheyDo: ["Perform heart valve replacements", "Do heart and lung transplants", "Treat lung cancer surgically", "Repair congenital heart defects", "Operate on the esophagus"], funFact: "During open-heart surgery, a heart-lung machine takes over the heart's job while the surgeon operates!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: "6-8", label: "Surgical Training" }] },
+            { id: 3, name: "Pediatrician", icon: "👶", categories: ["children", "specialized"], theme: "theme-children", tagline: "Kids' Champions", description: "Doctors specially trained to care for infants, children, and teenagers.", yearsTraining: "11+", worksWith: "Newborns to Teens", fullDescription: "Pediatricians are doctors who manage the health of your child from birth through the teenage years. They understand that children have different medical needs than adults and provide specialized care for growing bodies.", whatTheyDo: ["Provide well-child checkups", "Give vaccinations", "Treat childhood illnesses", "Monitor growth and development", "Offer guidance to parents"], funFact: "Pediatricians see patients through about 18 years of growth - that's a lot of birthdays!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 3, label: "Pediatric Residency" }] },
+            { id: 4, name: "Dermatologist", icon: "🔬", categories: ["specialized", "diagnostic", "surgical"], theme: "theme-specialized", tagline: "Skin Specialists", description: "Experts in diagnosing and treating conditions of the skin, hair, and nails.", yearsTraining: "12+", worksWith: "All Ages", fullDescription: "Your skin is your largest organ! A dermatologist is a doctor with expertise in the care of skin, hair, and nails. They're experts in diagnosing and treating skin diseases and can manage cosmetic disorders too.", whatTheyDo: ["Diagnose skin conditions", "Treat acne and eczema", "Perform skin biopsies", "Remove moles and skin cancers", "Provide cosmetic treatments"], funFact: "Your skin completely replaces itself every 27 days! That's almost a new you every month.", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 1, label: "Internship" }, { years: 3, label: "Dermatology Residency" }] },
+            { id: 5, name: "Orthopedic Surgeon", icon: "🦴", categories: ["surgical", "specialized"], theme: "theme-surgical", tagline: "Bone & Joint Experts", description: "Specialists who treat injuries and diseases affecting bones, muscles, and joints.", yearsTraining: "13-14", worksWith: "All Ages", fullDescription: "An orthopedic surgeon helps people get relief from pain and mobility problems due to musculoskeletal issues. They treat bones, cartilage, joints, ligaments, muscles, nerves, and tendons.", whatTheyDo: ["Fix broken bones", "Replace hip and knee joints", "Treat sports injuries", "Repair torn ligaments", "Treat arthritis and back pain"], funFact: "You're born with about 270 bones, but adults only have 206 - many fuse together as you grow!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 5, label: "Orthopedic Residency" }, { years: "1-2", label: "Fellowship (optional)" }] },
+            { id: 6, name: "Allergist", icon: "🌿", categories: ["specialized", "children", "diagnostic"], theme: "theme-specialized", tagline: "Allergy Detectives", description: "Doctors who diagnose and treat allergies, asthma, and immune system disorders.", yearsTraining: "13+", worksWith: "All Ages", fullDescription: "An allergist (allergist/immunologist) specializes in conditions that affect your immune system. They help when your immune system overreacts to things you eat, breathe in, or touch.", whatTheyDo: ["Test for food and environmental allergies", "Diagnose and treat asthma", "Give allergy shots", "Manage severe allergic reactions", "Treat immune disorders"], funFact: "The most common food allergies are to milk, eggs, fish, shellfish, tree nuts, peanuts, wheat, and soybeans!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 3, label: "Internal Medicine/Pediatrics" }, { years: "2-3", label: "Allergy Fellowship" }] },
+            { id: 7, name: "Anesthesiologist", icon: "💊", categories: ["surgical", "specialized", "emergency"], theme: "theme-surgical", tagline: "Sleep & Safety Experts", description: "Medical doctors who keep patients safe and pain-free during surgery.", yearsTraining: "12+", worksWith: "All Ages", fullDescription: "An anesthesiologist directs your anesthesia care, pain management, and critical care before, during, and after surgeries. They make sure you don't feel pain during procedures and monitor your vital signs.", whatTheyDo: ["Administer anesthesia", "Monitor vital signs during surgery", "Manage pain after surgery", "Help with labor and delivery pain", "Care for ICU patients"], funFact: "Anesthesiologists can put you to sleep in seconds and wake you up right when surgery is done!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 4, label: "Anesthesiology Residency" }] },
+            { id: 8, name: "Gastroenterologist", icon: "🔍", categories: ["diagnostic", "specialized"], theme: "theme-diagnostic", tagline: "Digestive System Experts", description: "Specialists in digestive system diseases, from your throat to your intestines.", yearsTraining: "14+", worksWith: "All Ages", fullDescription: "A gastroenterologist specializes in conditions affecting your digestive system - that includes your esophagus, stomach, intestines, liver, gallbladder, and pancreas. They're trained to do special procedures like colonoscopies.", whatTheyDo: ["Perform colonoscopies", "Treat stomach and intestinal problems", "Diagnose liver diseases", "Remove polyps", "Treat acid reflux and ulcers"], funFact: "Your digestive system is about 30 feet long - that's as long as a school bus!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 3, label: "Internal Medicine" }, { years: 3, label: "GI Fellowship" }] },
+            { id: 9, name: "Obstetrician", icon: "👩‍⚕️", categories: ["women", "surgical"], theme: "theme-women", tagline: "Baby Delivery Experts", description: "Doctors who care for pregnant women and deliver babies safely.", yearsTraining: "12+", worksWith: "Women & Newborns", fullDescription: "An obstetrician cares for you during pregnancy, labor, delivery, and after childbirth. They monitor both mother and baby's health throughout pregnancy and can handle complications.", whatTheyDo: ["Provide prenatal care", "Perform ultrasounds", "Deliver babies (vaginal and C-section)", "Treat pregnancy complications", "Provide postpartum care"], funFact: "Obstetricians can deliver babies any time of day or night - babies don't follow schedules!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 4, label: "OB-GYN Residency" }] },
+            { id: 10, name: "Neonatologist", icon: "👼", categories: ["children", "specialized", "emergency"], theme: "theme-children", tagline: "Tiny Patient Protectors", description: "Specialists who care for premature and critically ill newborn babies.", yearsTraining: "14+", worksWith: "Newborns", fullDescription: "A neonatologist specializes in premature babies or newborns with high-risk or complex health conditions. They work in Neonatal Intensive Care Units (NICUs) providing round-the-clock care.", whatTheyDo: ["Care for premature babies", "Treat newborn illnesses", "Monitor babies in the NICU", "Support families during difficult times", "Work with obstetricians before birth"], funFact: "The smallest surviving premature baby weighed about 8.6 ounces - less than a can of soda!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 3, label: "Pediatric Residency" }, { years: 3, label: "Neonatal Fellowship" }] },
+            { id: 11, name: "Trauma Surgeon", icon: "🚑", categories: ["emergency", "surgical"], theme: "theme-emergency", tagline: "Emergency Life-Savers", description: "Surgeons who treat life-threatening injuries from accidents, falls, and emergencies.", yearsTraining: "13-15", worksWith: "All Ages", fullDescription: "A trauma surgeon does emergency surgery to treat life-threatening injuries. They lead healthcare teams in trauma centers and are ready 24/7 to save lives from accidents, violence, and other emergencies.", whatTheyDo: ["Perform emergency surgeries", "Treat serious accident injuries", "Lead trauma teams", "Provide critical care", "Coordinate complex injury care"], funFact: "Trauma surgeons often have only minutes to make life-saving decisions - they're real-life heroes!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 5, label: "General Surgery" }, { years: "1-2", label: "Trauma Fellowship" }] },
+            { id: 12, name: "Endocrinologist", icon: "⚕️", categories: ["specialized", "diagnostic"], theme: "theme-specialized", tagline: "Hormone Experts", description: "Doctors who specialize in hormones and conditions like diabetes and thyroid disorders.", yearsTraining: "13+", worksWith: "All Ages", fullDescription: "An endocrinologist specializes in hormones. Your body makes over 50 different hormones that control metabolism, growth, sleep, and reproduction. Endocrinologists treat conditions when these hormones are out of balance.", whatTheyDo: ["Treat diabetes", "Manage thyroid conditions", "Help with growth disorders", "Treat hormone imbalances", "Monitor bone health"], funFact: "Your pituitary gland is only the size of a pea but controls most of your body's hormones!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 3, label: "Internal Medicine" }, { years: "2-3", label: "Endocrine Fellowship" }] },
+            { id: 13, name: "Otolaryngologist (ENT)", icon: "👂", categories: ["specialized", "surgical"], theme: "theme-specialized", tagline: "Ear, Nose & Throat Docs", description: "Specialists who treat conditions affecting your ears, nose, throat, and head/neck.", yearsTraining: "13+", worksWith: "All Ages", fullDescription: "An otolaryngologist (or ENT) diagnoses and treats conditions affecting your head and neck. They can perform both nonsurgical and surgical treatments for everything from ear infections to head and neck cancer.", whatTheyDo: ["Treat ear infections and hearing loss", "Fix sinus problems", "Remove tonsils and adenoids", "Treat throat conditions", "Perform head and neck surgeries"], funFact: "Your ears never stop working - even while you sleep, they're sending sound signals to your brain!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 5, label: "ENT Residency" }] },
+            { id: 14, name: "Hematologist", icon: "🩸", categories: ["diagnostic", "specialized"], theme: "theme-diagnostic", tagline: "Blood Specialists", description: "Doctors who diagnose and treat diseases affecting your blood and bone marrow.", yearsTraining: "13+", worksWith: "All Ages", fullDescription: "A hematologist specializes in diseases that affect your blood, bone marrow, and lymphatic system. They treat conditions from blood clots to blood cancers, often working closely with oncologists.", whatTheyDo: ["Diagnose blood disorders", "Treat anemia and clotting disorders", "Manage blood cancers like leukemia", "Interpret blood tests", "Perform bone marrow biopsies"], funFact: "Your body contains about 1.2 to 1.5 gallons of blood, and it travels 12,000 miles through your body every day!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 3, label: "Internal Medicine" }, { years: "2-3", label: "Hematology Fellowship" }] },
+            { id: 15, name: "Geneticist", icon: "🧬", categories: ["diagnostic", "specialized", "children"], theme: "theme-diagnostic", tagline: "DNA Detectives", description: "Doctors who diagnose and manage genetic disorders passed through families.", yearsTraining: "13+", worksWith: "All Ages", fullDescription: "A geneticist understands the links between our genes and our health. They diagnose genetic disorders, order genetic tests, and help families understand inherited conditions.", whatTheyDo: ["Order and interpret genetic tests", "Diagnose inherited disorders", "Counsel families about genetic risks", "Research new genetic conditions", "Work with other specialists on complex cases"], funFact: "You share 99.9% of your DNA with every other human on Earth - but that 0.1% makes you unique!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 3, label: "Residency" }, { years: "2-3", label: "Genetics Fellowship" }] },
+            { id: 16, name: "Geriatrician", icon: "👴", categories: ["specialized"], theme: "theme-specialized", tagline: "Senior Care Experts", description: "Doctors who specialize in caring for older adults and their unique health needs.", yearsTraining: "12+", worksWith: "Older Adults (65+)", fullDescription: "A geriatrician is a physician who specializes in caring for older adults. They view patients as whole people, evaluating physical, emotional, cognitive, and social needs to guide treatments and recommendations.", whatTheyDo: ["Manage multiple chronic conditions", "Monitor medication interactions", "Help with memory concerns", "Discuss care preferences", "Coordinate with other specialists"], funFact: "By 2030, one in five Americans will be over 65 - geriatricians help ensure healthy aging!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 3, label: "Internal/Family Medicine" }, { years: 1, label: "Geriatric Fellowship" }] },
+            { id: 17, name: "Colorectal Surgeon", icon: "🏥", categories: ["surgical", "specialized"], theme: "theme-surgical", tagline: "Colon & Rectal Experts", description: "Surgeons who specialize in conditions affecting the colon, rectum, and anus.", yearsTraining: "14+", worksWith: "All Ages", fullDescription: "A colorectal surgeon specializes in conditions affecting your large intestine. They're trained in the full range of endoscopic and surgical techniques, from colonoscopies to complex open surgeries.", whatTheyDo: ["Perform colonoscopies", "Remove colon cancer", "Treat inflammatory bowel disease", "Repair hernias", "Perform minimally invasive surgeries"], funFact: "Your large intestine is about 5 feet long and processes about 2.5 gallons of digested food daily!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 5, label: "General Surgery" }, { years: 1, label: "Colorectal Fellowship" }] },
+            { id: 18, name: "Interventional Cardiologist", icon: "💓", categories: ["heart", "surgical", "specialized"], theme: "theme-heart", tagline: "Heart Procedure Experts", description: "Cardiologists who use small tubes (catheters) to fix heart problems without open surgery.", yearsTraining: "14+", worksWith: "All Ages", fullDescription: "Interventional cardiology uses catheters to diagnose and treat heart disease without large incisions. They can find blockages, open arteries, and replace heart valves through tiny tubes.", whatTheyDo: ["Perform angioplasty and stent placement", "Replace heart valves via catheter", "Fix heart defects without open surgery", "Diagnose heart problems", "Treat heart attacks emergently"], funFact: "Interventional cardiologists can fix a blocked artery through a tiny hole in your wrist!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 3, label: "Internal Medicine" }, { years: 3, label: "Cardiology" }, { years: 1, label: "Interventional Fellowship" }] },
+            { id: 19, name: "Forensic Pathologist", icon: "🔍", categories: ["diagnostic"], theme: "theme-diagnostic", tagline: "Medical Detectives", description: "Doctors who perform autopsies to determine causes of unexpected or suspicious deaths.", yearsTraining: "13+", worksWith: "Deceased Patients", fullDescription: "A forensic pathologist investigates unexpected, suspicious, or violent deaths. They perform autopsies and use specialized training in toxicology, ballistics, and DNA technology to solve medical mysteries.", whatTheyDo: ["Perform autopsies", "Determine cause of death", "Analyze trace evidence", "Testify in court as expert witnesses", "Identify victims"], funFact: "Forensic pathologists work like detectives - their work has helped solve countless crimes!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 3, label: "Pathology Residency" }, { years: 1, label: "Forensic Fellowship" }] },
+            { id: 20, name: "Perinatologist", icon: "🤰", categories: ["women", "children", "specialized"], theme: "theme-women", tagline: "High-Risk Pregnancy Experts", description: "OB-GYNs who specialize in complex, high-risk pregnancies.", yearsTraining: "14-15", worksWith: "Pregnant Women & Fetuses", fullDescription: "A perinatologist (maternal-fetal medicine specialist) focuses on pregnancies where the mother or baby has a health complication. They provide advanced testing and specialized care for high-risk situations.", whatTheyDo: ["Manage high-risk pregnancies", "Perform advanced prenatal testing", "Diagnose fetal abnormalities", "Treat pregnancy complications", "Consult on complex deliveries"], funFact: "Perinatologists can detect and sometimes treat problems in babies before they're even born!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 4, label: "OB-GYN Residency" }, { years: "2-3", label: "MFM Fellowship" }] },
+            { id: 21, name: "Urologist", icon: "🩺", categories: ["surgical", "specialized"], theme: "theme-surgical", tagline: "Urinary System Experts", description: "Doctors who treat conditions affecting the urinary system and reproductive organs.", yearsTraining: "13+", worksWith: "All Ages", fullDescription: "A urologist specializes in diagnosing and treating conditions that affect your urinary system (kidneys, bladder, ureters, urethra) and reproductive organs. All urologists are trained as surgeons.", whatTheyDo: ["Treat kidney stones", "Manage urinary infections", "Treat bladder and prostate conditions", "Perform kidney surgeries", "Address infertility issues"], funFact: "Your kidneys filter about 50 gallons of blood every day - that's enough to fill a bathtub!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: "5-6", label: "Urology Residency" }] },
+            { id: 22, name: "Vascular Surgeon", icon: "🫀", categories: ["heart", "surgical"], theme: "theme-heart", tagline: "Blood Vessel Specialists", description: "Surgeons who treat problems with blood vessels throughout your body.", yearsTraining: "13-14", worksWith: "All Ages", fullDescription: "A vascular surgeon is an expert on blood vessels - you have 60,000 miles of them throughout your body! They treat blockages, aneurysms, blood clots, and other conditions affecting arteries and veins.", whatTheyDo: ["Repair aneurysms", "Open blocked arteries", "Treat blood clots", "Save limbs from poor circulation", "Prevent strokes"], funFact: "If you lined up all your blood vessels end to end, they'd circle the Earth more than twice!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 5, label: "General Surgery" }, { years: "1-2", label: "Vascular Fellowship" }] },
+            { id: 23, name: "Infectious Disease Doctor", icon: "🦠", categories: ["specialized", "diagnostic"], theme: "theme-specialized", tagline: "Infection Fighters", description: "Specialists who diagnose and treat infections from bacteria, viruses, fungi, and parasites.", yearsTraining: "13+", worksWith: "All Ages", fullDescription: "An infectious disease doctor is an expert in diagnosing, managing, and treating diseases caused by harmful organisms. They're like detectives, studying how infections spread and how to stop them.", whatTheyDo: ["Diagnose complex infections", "Treat antibiotic-resistant bacteria", "Manage HIV and other chronic infections", "Research new treatments", "Help prevent outbreaks"], funFact: "There are more bacteria in your body than human cells - most of them are actually helpful!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 3, label: "Internal Medicine" }, { years: 2, label: "ID Fellowship" }] },
+            { id: 24, name: "Surgical Oncologist", icon: "🎗️", categories: ["surgical", "specialized"], theme: "theme-surgical", tagline: "Cancer Surgeons", description: "Surgeons who specialize in removing cancerous tumors from the body.", yearsTraining: "14+", worksWith: "All Ages", fullDescription: "A surgical oncologist uses surgery to diagnose and treat cancer. They're a key part of the cancer care team, coordinating with medical oncologists and radiation oncologists to provide comprehensive treatment.", whatTheyDo: ["Remove cancerous tumors", "Perform biopsies", "Determine cancer stages", "Plan surgical treatments", "Provide palliative care surgery"], funFact: "Modern surgical oncologists can remove tumors through tiny incisions using robotic surgery!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 5, label: "General Surgery" }, { years: "2-3", label: "Oncology Fellowship" }] },
+            { id: 25, name: "Pediatric Surgeon", icon: "🧒", categories: ["surgical", "children"], theme: "theme-children", tagline: "Surgery for Kids", description: "Surgeons specially trained to operate on babies, children, and teenagers.", yearsTraining: "15+", worksWith: "Newborns to Teens", fullDescription: "A pediatric surgeon performs surgeries on babies and children. They understand that children's bodies are different from adults and require specialized surgical techniques and smaller instruments.", whatTheyDo: ["Operate on birth defects", "Remove tumors in children", "Repair hernias in kids", "Treat childhood emergencies", "Perform minimally invasive procedures"], funFact: "Pediatric surgeons use instruments as small as a pencil tip to operate on tiny babies!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 5, label: "General Surgery" }, { years: 2, label: "Pediatric Surgery Fellowship" }] },
+            { id: 26, name: "Emergency Medicine Physician", icon: "🚨", categories: ["emergency", "specialized"], theme: "theme-emergency", tagline: "ER Experts", description: "Doctors who treat patients with urgent and life-threatening conditions in the emergency room.", yearsTraining: "11-12", worksWith: "All Ages", fullDescription: "An emergency medicine physician works in emergency departments treating a wide variety of urgent conditions. They must be ready to handle anything from heart attacks to broken bones to allergic reactions.", whatTheyDo: ["Stabilize critically ill patients", "Diagnose emergency conditions quickly", "Treat injuries and sudden illnesses", "Coordinate emergency care teams", "Make rapid life-saving decisions"], funFact: "ER doctors see over 150 million patients in the US every year - that's almost half the population!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: "3-4", label: "Emergency Medicine Residency" }] },
+            { id: 27, name: "Hepatologist", icon: "🔬", categories: ["diagnostic", "specialized"], theme: "theme-diagnostic", tagline: "Liver Specialists", description: "Doctors who specialize in diseases of the liver, gallbladder, and bile ducts.", yearsTraining: "14+", worksWith: "All Ages", fullDescription: "A hepatologist is a liver doctor who specializes in liver disease and conditions affecting your biliary tract. They treat everything from hepatitis to cirrhosis to liver cancer, and some specialize in liver transplantation.", whatTheyDo: ["Treat hepatitis and cirrhosis", "Manage liver failure", "Evaluate for liver transplant", "Treat fatty liver disease", "Diagnose bile duct problems"], funFact: "Your liver performs over 500 different functions and is the only organ that can regenerate itself!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 3, label: "Internal Medicine" }, { years: 3, label: "GI/Hepatology Fellowship" }] },
+            { id: 28, name: "Pediatric Cardiologist", icon: "💕", categories: ["children", "heart", "specialized"], theme: "theme-children", tagline: "Kids' Heart Doctors", description: "Cardiologists who specialize in heart conditions in children from before birth through teenage years.", yearsTraining: "14+", worksWith: "Fetuses to Teens", fullDescription: "A pediatric cardiologist diagnoses and treats heart problems in children, including congenital heart defects (problems present at birth). They work closely with pediatric heart surgeons when operations are needed.", whatTheyDo: ["Diagnose congenital heart defects", "Monitor heart conditions in children", "Perform pediatric echocardiograms", "Treat heart rhythm problems in kids", "Care for children before and after heart surgery"], funFact: "About 1 in 100 babies are born with a heart defect - pediatric cardiologists help fix them!", training: [{ years: 4, label: "College" }, { years: 4, label: "Medical School" }, { years: 3, label: "Pediatrics Residency" }, { years: 3, label: "Pediatric Cardiology Fellowship" }] }
+        ];
+        const doctorsGrid = document.getElementById('doctorsGrid');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalClose = document.getElementById('modalClose');
+        const searchInput = document.getElementById('searchInput');
+        const categoryPills = document.querySelectorAll('.category-pill');
+        const noResults = document.getElementById('noResults');
+        let currentCategory = 'all';
+        let currentSearch = '';
+        function renderDoctors() {
+            const filteredDoctors = doctors.filter(doctor => {
+                const matchesCategory = currentCategory === 'all' || doctor.categories.includes(currentCategory);
+                const matchesSearch = doctor.name.toLowerCase().includes(currentSearch.toLowerCase()) || doctor.description.toLowerCase().includes(currentSearch.toLowerCase()) || doctor.tagline.toLowerCase().includes(currentSearch.toLowerCase());
+                return matchesCategory && matchesSearch;
+            });
+            if (filteredDoctors.length === 0) { doctorsGrid.innerHTML = ''; noResults.style.display = 'block'; return; }
+            noResults.style.display = 'none';
+            doctorsGrid.innerHTML = filteredDoctors.map(doctor => `
+                <div class="doctor-card" data-id="${doctor.id}">
+                    <div class="card-header ${doctor.theme}"><div class="card-icon">${doctor.icon}</div></div>
+                    <div class="card-body">
+                        <div class="card-categories">${doctor.categories.map(cat => `<span class="card-category cat-tag-${cat}">${categoryNames[cat]}</span>`).join('')}</div>
+                        <h3 class="card-title">${doctor.name}</h3>
+                        <p class="card-description">${doctor.description}</p>
+                        <div class="card-stats">
+                            <div class="stat"><span class="stat-value">${doctor.yearsTraining}</span><span class="stat-label">Years Training</span></div>
+                            <div class="stat"><span class="stat-value">${doctor.worksWith}</span><span class="stat-label">Works With</span></div>
+                        </div>
+                    </div>
+                    <div class="card-footer"><span class="learn-more">Learn more<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></div>
+                </div>
+            `).join('');
+            document.querySelectorAll('.doctor-card').forEach(card => { card.addEventListener('click', () => openModal(card.dataset.id)); });
+        }
+        function openModal(id) {
+            const doctor = doctors.find(d => d.id == id);
+            if (!doctor) return;
+            document.getElementById('modalIcon').textContent = doctor.icon;
+            document.getElementById('modalTitle').textContent = doctor.name;
+            document.getElementById('modalSubtitle').textContent = doctor.tagline;
+            document.getElementById('modalCategories').innerHTML = doctor.categories.map(cat => `<span class="modal-category-tag">${categoryNames[cat]}</span>`).join('');
+            document.getElementById('modalBody').innerHTML = `
+                <div class="info-section"><h3>What is a ${doctor.name}?</h3><p>${doctor.fullDescription}</p></div>
+                <div class="info-section"><h3>What They Do</h3><ul>${doctor.whatTheyDo.map(task => `<li>${task}</li>`).join('')}</ul></div>
+                <div class="info-section"><h3>Training Path</h3><p>Becoming a ${doctor.name} requires ${doctor.yearsTraining} years of education and training:</p><div class="training-timeline">${doctor.training.map(step => `<div class="timeline-item"><div class="timeline-years">${step.years}</div><div class="timeline-label">${step.label}</div></div>`).join('')}</div></div>
+                <div class="info-section"><div class="fun-fact"><span class="fun-fact-icon">💡</span><span class="fun-fact-text"><strong>Fun Fact:</strong> ${doctor.funFact}</span></div></div>
+            `;
+            modalOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal() { modalOverlay.classList.remove('active'); document.body.style.overflow = ''; }
+        modalClose.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+        categoryPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                categoryPills.forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+                currentCategory = pill.dataset.category;
+                renderDoctors();
+            });
+        });
+        searchInput.addEventListener('input', (e) => { currentSearch = e.target.value; renderDoctors(); });
+        renderDoctors();
+    </script>
+</body>
+</html>
